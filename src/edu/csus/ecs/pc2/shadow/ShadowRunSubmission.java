@@ -1,3 +1,4 @@
+// Copyright (C) 1989-2026 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau.
 package edu.csus.ecs.pc2.shadow;
 
 import java.util.List;
@@ -23,6 +24,8 @@ public class ShadowRunSubmission {
     @JsonProperty
     private String team_id;
     @JsonProperty
+    private String account_id;
+    @JsonProperty
     private String time;
     @JsonProperty
     private String contest_time;
@@ -44,6 +47,9 @@ public class ShadowRunSubmission {
     }
     public String getTeam_id() {
         return team_id;
+    }
+    public String getAccount_id() {
+        return account_id;
     }
     public String getTime() {
         return time;

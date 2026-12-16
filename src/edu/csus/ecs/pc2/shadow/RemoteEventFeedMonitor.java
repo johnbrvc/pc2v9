@@ -1,4 +1,4 @@
-// Copyright (C) 1989-2025 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau.
+// Copyright (C) 1989-2026 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau.
 package edu.csus.ecs.pc2.shadow;
 
 import java.io.BufferedReader;
@@ -28,6 +28,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.csus.ecs.pc2.clics.CLICSJudgementType;
 import edu.csus.ecs.pc2.clics.CLICSJudgementType.CLICS_JUDGEMENT_ACRONYM;
 import edu.csus.ecs.pc2.core.IInternalController;
+import edu.csus.ecs.pc2.core.StringUtilities;
 import edu.csus.ecs.pc2.core.Utilities;
 import edu.csus.ecs.pc2.core.log.Log;
 import edu.csus.ecs.pc2.core.model.ClientId;
@@ -348,6 +349,22 @@ public class RemoteEventFeedMonitor implements Runnable {
                                     throw new Exception("Error parsing submission data " + dataMap.toString());
 
                                 } else {
+                                    /*
+                                     * Ignore submissions without a team_id when shadowing
+                                     */
+                                    if(StringUtilities.isEmpty(runSubmission.getTeam_id())) {
+                                        String acct = runSubmission.getAccount_id();
+                                        if(!StringUtilities.isEmpty(acct)) {
+                                            logAndDebugPrint(log, Level.INFO, "Got run " + runSubmission.getId() +
+                                                " with no team_id but an account_id of " + acct);
+                                        } else {
+                                            logAndDebugPrint(log, Level.INFO, "Got run " + runSubmission.getId() +
+                                                " with no team_id and no account_id");
+                                        }
+
+                                        dataMap = getNextEvent(reader, log);
+                                        continue;
+                                    }
                                     runSubmission.adjustTeamId(getRemoteTeamIdOffset());
                                     logAndDebugPrint(log, Level.INFO, "Found run " + runSubmission.getId() + " from team " +
                                             runSubmission.getTeam_id() + ": event= " + dataMap.toString());
@@ -583,6 +600,16 @@ public class RemoteEventFeedMonitor implements Runnable {
                                            continue;
                                        }
 
+                                       /*
+                                        * Check to make sure this is the current judgment
+                                        */
+                                       Boolean current = (Boolean)judgementEventDataMap.get("current");
+                                       if(current != null && current.booleanValue() == false) {
+                                           logAndDebugPrint(log, Level.INFO, "Ignoring judgement " + judgementID +
+                                                   " for submission " + submissionID + " due to 'current' being false.");
+                                           dataMap = this.getNextEvent(reader, log);
+                                           continue;
+                                       }
                                        // In combined scoreboard mode, we actually set the submission's judgment here
                                        if(isCombinedScoreboardClient()) {
                                            // test to be sure we have seen this submission ID

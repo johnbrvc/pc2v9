@@ -1,4 +1,4 @@
-// Copyright (C) 1989-2024 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau.
+// Copyright (C) 1989-2026 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau.
 package edu.csus.ecs.pc2.core.standings.json;
 
 import java.io.IOException;
@@ -9,11 +9,12 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo.Id;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.JsonSerializer;
 import com.fasterxml.jackson.databind.SerializerProvider;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 /**
- * 
- * 
+ *
+ *
  * @author Douglas A. Lane <pc2@ecs.csus.edu>
  *
  */
@@ -24,22 +25,24 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 @JsonSerialize(using = ProblemScoreRowSerializer.class)
 @JsonTypeInfo(use=Id.NONE)
 public class ProblemScoreRow {
-    
-//    
-//        "solved": true, 
-//        "num_judged": 1, 
-//        "time": 12, 
-//        "problem_id": "candlebox", 
+
+//
+//        "solved": true,
+//        "num_judged": 1,
+//        "time": 12,
+//        "problem_id": "candlebox",
 //        "num_pending": 0
-    
-     //    "problems":[{"problem_id":"candlebox","num_judged":1,"num_pending":0,"solved":true,"time":12},
+//        "problems":[{"problem_id":"candlebox","num_judged":1,"num_pending":0,"solved":true,"time":12},
+//
+//        The "time" property may also be a reltime, eg. "time": "02:25:03.199" (which will get converted to
+//          145 (minutes)
 
 
     @JsonProperty
     private boolean solved;
     @JsonProperty
     private int num_judged;
-    @JsonProperty
+    @JsonDeserialize(using=ReltimeToIntDeserializer.class)
     private int time;
     @JsonProperty
     private String problem_id;
@@ -75,11 +78,12 @@ public class ProblemScoreRow {
     public void setNum_pending(int num_pending) {
         this.num_pending = num_pending;
     }
-    
+
 }
 
+
 /**
- * This custom JsonSerialer for ProblemScoreRow class adds time field to Json based on the condition of whether the problem is marked as solved or not. 
+ * This custom JsonSerialer for ProblemScoreRow class adds time field to Json based on the condition of whether the problem is marked as solved or not.
  * If it is the boolean for solved is marked true Json will have time field. If not Json will not have the time field.
  *
  */
@@ -92,7 +96,7 @@ class ProblemScoreRowSerializer extends JsonSerializer<ProblemScoreRow> {
 
         if (problemScoreRow.isSolved()) {
             gen.writeNumberField("time", problemScoreRow.getTime());
-        } 
+        }
         gen.writeStringField("problem_id", problemScoreRow.getProblem_id());
         gen.writeNumberField("num_pending", problemScoreRow.getNum_pending());
 
