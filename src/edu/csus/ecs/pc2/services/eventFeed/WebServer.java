@@ -1,4 +1,4 @@
-// Copyright (C) 1989-2025 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau.
+// Copyright (C) 1989-2026 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau.
 package edu.csus.ecs.pc2.services.eventFeed;
 
 import java.io.File;
@@ -55,7 +55,6 @@ import org.eclipse.jetty.util.security.Password;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.glassfish.jersey.servlet.ServletContainer;
 
-import edu.csus.ecs.pc2.clics.API202306.SubmitPostSizeLimitFilter;
 import edu.csus.ecs.pc2.core.IInternalController;
 import edu.csus.ecs.pc2.core.log.Log;
 import edu.csus.ecs.pc2.core.model.Account;
@@ -82,7 +81,7 @@ public class WebServer implements UIPlugin {
 
     public static final int DEFAULT_WEB_SERVER_PORT_NUMBER = 50443;
 
-    public static final String DEFAULT_CLICS_API_VERSION = "202003";
+    public static final String DEFAULT_CLICS_API_VERSION = "202306";
 
     public static final String DEFAULT_CLICS_API_PACKAGE_PREFIX = "edu.csus.ecs.pc2.clics";
 
@@ -543,7 +542,8 @@ public class WebServer implements UIPlugin {
 
         @Override
         public void contestInformationChanged(ContestInformationEvent event) {
-            SubmitPostSizeLimitFilter.setMaxSubmitPostSizeBytes(event.getContestInformation().getMaxSourceSizeInBytes());
+            edu.csus.ecs.pc2.clics.API202306.SubmitPostSizeLimitFilter.setMaxSubmitPostSizeBytes(event.getContestInformation().getMaxSourceSizeInBytes());
+            edu.csus.ecs.pc2.clics.API202601.SubmitPostSizeLimitFilter.setMaxSubmitPostSizeBytes(event.getContestInformation().getMaxSourceSizeInBytes());
         }
 
         @Override

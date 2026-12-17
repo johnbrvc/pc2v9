@@ -61,7 +61,7 @@ public class WebServerPane extends JPanePlugin {
 
     private static final String CLICS_VERSIONS_KEY = "clics.apiVersionsSupported";
 
-    private static final String [] DEF_CLICS_API_VERSIONS = { "2023-06", "2020-03" };
+    private static final String [] DEF_CLICS_API_VERSIONS = { "2026-01", "2023-06", "2020-03" };
 
     private static final String CREATE_EF_METHOD = "createEventFeedJSON";
 

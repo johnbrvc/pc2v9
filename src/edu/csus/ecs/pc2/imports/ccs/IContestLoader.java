@@ -59,7 +59,7 @@ public interface IContestLoader {
 
     String MTSV_PROGRAM_NAME = "mtsv";
 
-    // CLICS (2022-07) compliant contest.yaml property names - these work for the latest draft (2023-06) as well
+    // CLICS (2022-07) compliant contest.yaml property names - these work for the latest versions of 2023-06 and 2026-01 as well
     final String CLICS_CONTEST_ID = "id";
     final String CLICS_CONTEST_NAME = "name";
     final String CLICS_CONTEST_FORMAL_NAME = "formal_name";
