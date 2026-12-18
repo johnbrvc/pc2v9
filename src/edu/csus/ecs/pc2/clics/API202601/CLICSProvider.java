@@ -49,7 +49,7 @@ public class CLICSProvider {
         ArrayList<CLICSProviderLogo> logoList = new ArrayList<CLICSProviderLogo>();
         CLICSProviderLogo nextLogo;
         for(Path logoPath : logoFiles) {
-            nextLogo = new CLICSProviderLogo(controller.getLog(), logoPath, LOGO_TAGS);
+            nextLogo = new CLICSProviderLogo(model, controller, logoPath, LOGO_TAGS);
             if(nextLogo.isValid()) {
                 logoList.add(nextLogo);
             }

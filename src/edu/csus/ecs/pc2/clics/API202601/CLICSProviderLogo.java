@@ -13,9 +13,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import edu.csus.ecs.pc2.core.IInternalController;
 import edu.csus.ecs.pc2.core.StringUtilities;
 import edu.csus.ecs.pc2.core.Utilities;
 import edu.csus.ecs.pc2.core.log.Log;
+import edu.csus.ecs.pc2.core.model.IInternalContest;
 import edu.csus.ecs.pc2.services.core.JSONUtilities;
 
 /**
@@ -81,8 +83,8 @@ public class CLICSProviderLogo {
      *
      * @param versionInfo
      */
-    public CLICSProviderLogo(Log log, Path logoPath, String [] logoTags) {
-        this.log = log;
+    public CLICSProviderLogo(IInternalContest model, IInternalController controller, Path logoPath, String [] logoTags) {
+        this.log = controller.getLog();
         LogoImageInfo info = getLogoInfo(logoPath);
         // We require a valid LogoImageInfo object
         if(info != null) {
@@ -98,7 +100,7 @@ public class CLICSProviderLogo {
         }
 
         filename = logoPath.getFileName().toString();
-        // eg.  /images/logo.png
+        // eg.  /images/logos/logo.png
         href = "/" + IMAGES_ENDPOINT + "/" + filename;
         int extIndex = filename.lastIndexOf('.');
         if(extIndex > 0) {

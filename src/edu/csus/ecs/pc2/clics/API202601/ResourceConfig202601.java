@@ -90,6 +90,8 @@ public class ResourceConfig202601 implements ICLICSResourceConfig {
             showStartingMessage("commentary web service");
             resConfig.register(new ResultsService(getContest(), getController()));
             showStartingMessage("results (extension) web service");
+            resConfig.register(new ImageService(getContest(), getController()));
+            showMessage("Starting /image (extension) web service");
 
         }
 
