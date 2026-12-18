@@ -1,4 +1,4 @@
-// Copyright (C) 1989-2024 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau.
+// Copyright (C) 1989-2026 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau.
 package edu.csus.ecs.pc2.core;
 
 /**
@@ -291,5 +291,8 @@ public final class Constants {
     public static final String TAB = "\t";
 
     public static final String NL = System.getProperty("line.separator");
+
+    public static final String LOGO_DIRECTORY_NAME = "images";
+    public static final String [] LOGO_FILE_SPECS = { "PC2Logo*.png", "PC2Logo*.ico" };
 
 }

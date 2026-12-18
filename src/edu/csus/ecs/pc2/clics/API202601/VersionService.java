@@ -33,12 +33,13 @@ public class VersionService implements Feature {
     @SuppressWarnings("unused")
     private IInternalController controller;
 
-    private CLICSVersionInfo clicsVerionInfo = new CLICSVersionInfo(new VersionInfo());
+    private CLICSVersionInfo clicsVerionInfo;
 
     public VersionService(IInternalContest inModel, IInternalController inController) {
         super();
         this.model = inModel;
         this.controller = inController;
+        clicsVerionInfo = new CLICSVersionInfo(model, controller, new VersionInfo());
     }
 
     /**

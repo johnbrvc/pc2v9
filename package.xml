@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!--  Copyright (C) 1989-2023 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau. -->
+<!--  Copyright (C) 1989-2026 PC2 Development Team: John Clevenger, Douglas Lane, Samir Ashoo, and Troy Boudreau. -->
 <project name="package-pc2v9" default="archives" basedir=".">
     
 	<!--
@@ -62,6 +62,7 @@
                 <include name="pc2.spec"/>
             </zipfileset>
             <zipfileset dir="${data.dir}" filemode="644" prefix="${release}/data"/>
+            <zipfileset dir="${images.dir}" filemode="644" prefix="${release}/logo"/>
             <zipfileset dir="${scripts.dir}" filemode="755" prefix="${release}/bin"/>
             <zipfileset dir="${dist.dir}" filemode="644" includes="${jar.name}" 
                                                  prefix="${release}/lib"/>
@@ -127,6 +128,17 @@
         <delete  dir="${build.unpack.dir}" />
         <mkdir dir="${build.unpack.dir}" />
         <unzip src="${zip.path}" dest="${build.unpack.dir}"/>
+    	<fixcrlf srcdir="${build.unpack.dir}" eol="lf" eof="remove" fixlast="false">
+    		<include name="${release}/bin/**" />
+    		<exclude name="${release}/bin/*.bat" />
+    		<include name="${release}/scripts/*.sh" />
+    		<include name="${release}/**/*.txt" />
+    		<include name="${release}/**/*.ini" />
+    		<include name="${release}/**/*.properties" />
+    		<include name="${release}/VERSION" />
+    		<include name="${release}/README" />
+    		<include name="${release}/samps/src/**" />
+    	</fixcrlf>
         <tar destfile="${gzip.path}" basedir="${build.unpack.dir}" compression="gzip" excludes="${release}/bin/**,${release}/samps/**,${release}/projects/**,${release}/scripts/**">
             <tarfileset mode="755" dir="${build.unpack.dir}">
                 <include name="${release}/bin/**"/>

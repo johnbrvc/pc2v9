@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import edu.csus.ecs.pc2.VersionInfo;
+import edu.csus.ecs.pc2.core.IInternalController;
+import edu.csus.ecs.pc2.core.model.IInternalContest;
 import edu.csus.ecs.pc2.services.core.JSONUtilities;
 
 /**
@@ -30,8 +32,8 @@ public class CLICSVersionInfo {
      *
      * @param versionInfo
      */
-    public CLICSVersionInfo(VersionInfo versionInfo) {
-        provider = new CLICSProvider(versionInfo);
+    public CLICSVersionInfo(IInternalContest model, IInternalController controller, VersionInfo versionInfo) {
+        provider = new CLICSProvider(model, controller, versionInfo);
         version = ResourceConfig202601.CLICS_API_VERSION;
         version_url = ResourceConfig202601.CLICS_API_VERSION_URL;
     }

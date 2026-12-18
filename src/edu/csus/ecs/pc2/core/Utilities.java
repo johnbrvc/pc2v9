@@ -7,11 +7,16 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
 import java.io.PrintWriter;
 import java.io.RandomAccessFile;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.InvalidParameterException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.text.CharacterIterator;
 import java.text.DateFormat;
 import java.text.DecimalFormat;
@@ -106,7 +111,7 @@ public final class Utilities {
      * SimpleDateFormat for iso8601 including milliseconds
      */
     private static SimpleDateFormat iso8601formatterWithMS = new SimpleDateFormat(ISO_8601_TIMEDATE_FORMAT_WITH_MS);
-    
+
     /**
      * Allows changing of the point scoring score format from the default using the pc2v9.ini file
      * and the key: format in the [scoring] section
@@ -2142,12 +2147,12 @@ public final class Utilities {
      * Note: You may ask "Why this isn't a "Setting" in ContestInformation (or something similar)?"
      *     The answer is that some applications may wish to format the point scoring score differently.  This
      *     allows those apps to set a specific format in the pc2v9.ini file.  (pc2board, pc2feeder, pc2admin to name a few).
-     * 
+     *
      * @param score the score to format
      * @return formatted score string
      */
     public static String formatScore(double score) {
-        
+
         // first time through, create the formatter
         if(dfPointScore == null) {
             String scoreFormatString = IniFile.getValue(POINT_SCORING_FORMAT_INI_KEY);
@@ -2157,5 +2162,33 @@ public final class Utilities {
             dfPointScore = new DecimalFormat(scoreFormatString);
         }
         return(dfPointScore.format(score));
+    }
+
+    /**
+     * Calculate MD5 Checksum of supplied file's contents and return the 32 byte hex string
+     * @param filePath File to read
+     * @return 32 byte hex string representing the MD5 sum
+     * @throws IOException
+     * @throws NoSuchAlgorithmException
+     */
+    public static String getMD5Checksum(Path filePath) throws IOException, NoSuchAlgorithmException {
+        MessageDigest md = MessageDigest.getInstance("MD5");
+
+        // Stream the file in 8KB chunks to keep memory usage low
+        try (InputStream is = Files.newInputStream(filePath)) {
+            byte[] buffer = new byte[8192];
+            int bytesRead;
+            while ((bytesRead = is.read(buffer)) != -1) {
+                md.update(buffer, 0, bytesRead);
+            }
+        }
+
+        // Convert the resulting byte array to a 32-character hex string
+        byte[] digest = md.digest();
+        StringBuilder sb = new StringBuilder();
+        for (byte b : digest) {
+            sb.append(String.format("%02x", b));
+        }
+        return sb.toString();
     }
 }
